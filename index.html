@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MLC | Psicóloga en Puebla · Sitio de ejemplo</title>
+<meta name="description" content="Mtra. María del Carmen Lara Cacho, psicóloga en Puebla. Un espacio seguro para explorar emociones, fortalecer la resiliencia y vivir con plenitud.">
+<style>
+  :root{
+    --bg:#fbf6ef;
+    --bg-soft:#f4ebdf;
+    --card:#fffdf9;
+    --ink:#3a2f2a;
+    --ink-soft:#6f6159;
+    --accent:#b5654a;      /* terracota suave */
+    --accent-dark:#964d36;
+    --sage:#8a9a82;
+    --sage-soft:#e6ebe0;
+    --line:#e8dccd;
+    --radius:22px;
+    --serif:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,serif;
+    --sans:"Avenir Next","Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{width:min(1080px,92%);margin-inline:auto}
+  h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.2;letter-spacing:-.01em}
+  .eyebrow{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-dark);font-weight:600}
+
+  /* Etiqueta demo */
+  .demo-bar{background:var(--ink);color:#f5ebdf;text-align:center;font-size:.82rem;padding:.55rem 1rem;letter-spacing:.03em}
+  .demo-bar strong{font-weight:600}
+
+  /* Nav */
+  header.nav{position:sticky;top:0;z-index:10;background:rgba(251,246,239,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;padding:.8rem 0;gap:1rem}
+  .brand{font-family:var(--serif);font-size:1.15rem;text-decoration:none;color:var(--ink)}
+  .brand span{color:var(--accent)}
+  .nav ul{display:flex;gap:1.6rem;list-style:none;font-size:.93rem}
+  .nav ul a{text-decoration:none;color:var(--ink-soft)}
+  .nav ul a:hover{color:var(--accent-dark)}
+
+  .btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;padding:.95rem 1.8rem;border-radius:999px;font-weight:600;font-size:1rem;transition:.2s;box-shadow:0 6px 18px rgba(181,101,74,.28)}
+  .btn:hover{background:var(--accent-dark);transform:translateY(-1px)}
+  .btn.ghost{background:transparent;color:var(--accent-dark);box-shadow:none;border:1.5px solid var(--accent)}
+  .btn.ghost:hover{background:var(--accent);color:#fff}
+
+  /* Hero */
+  .hero{padding:4.5rem 0 4rem;background:
+    radial-gradient(900px 400px at 85% 0%,var(--sage-soft),transparent 70%),
+    var(--bg)}
+  .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:3.5rem;align-items:center}
+  .hero h1{font-size:clamp(2.3rem,5vw,3.6rem);margin:.7rem 0 .3rem}
+  .hero .who{font-family:var(--serif);font-style:italic;color:var(--ink-soft);font-size:1.15rem;margin-bottom:1.4rem}
+  .hero p.lead{font-size:1.2rem;color:var(--ink-soft);max-width:34ch;margin-bottom:2rem}
+  .hero .meta{margin-top:1.4rem;font-size:.9rem;color:var(--ink-soft)}
+
+  /* Espacios de foto */
+  .photo{position:relative;border-radius:var(--radius);border:2px dashed #c9b8a3;background:
+    repeating-linear-gradient(135deg,var(--bg-soft) 0 14px,#f0e5d6 14px 28px);
+    display:flex;align-items:center;justify-content:center;text-align:center;color:var(--ink-soft);font-size:.9rem;padding:1.2rem;overflow:hidden}
+  .photo small{display:block;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;margin-top:.3rem;opacity:.8}
+  .photo.portrait{aspect-ratio:4/5;border-top-left-radius:200px;border-top-right-radius:200px}
+  .photo.wide{aspect-ratio:16/9}
+  .photo.square{aspect-ratio:1/1}
+  .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+  .stock-tag{position:absolute;left:12px;bottom:12px;right:12px;width:fit-content;max-width:calc(100% - 24px);background:rgba(43,35,32,.82);color:#f5ebdf;font-size:.72rem;letter-spacing:.03em;padding:.35rem .75rem;border-radius:999px;line-height:1.3}
+  .photo:has(img){border-style:solid;border-color:transparent}
+  .photo.portrait:has(img){border-top-left-radius:200px;border-top-right-radius:200px}
+  .contact .photo img{filter:sepia(.18) saturate(.95)}
+  section{padding:4.5rem 0}
+  .sec-head{max-width:620px;margin-bottom:2.6rem}
+  .sec-head h2{font-size:clamp(1.8rem,3.5vw,2.5rem);margin-top:.5rem}
+  .sec-head p{margin-top:.8rem;color:var(--ink-soft)}
+
+  /* Enfoques */
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.8rem 1.4rem;transition:.25s}
+  .card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(90,60,40,.08)}
+  .card .num{font-family:var(--serif);color:var(--accent);font-size:1.5rem;display:block;margin-bottom:.8rem}
+  .card h3{font-size:1.18rem}
+
+  /* Acompañamiento */
+  .soft{background:var(--bg-soft)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:center}
+  .chips{display:flex;flex-wrap:wrap;gap:.7rem;margin:1.5rem 0}
+  .chip{background:var(--card);border:1px solid var(--line);padding:.6rem 1.2rem;border-radius:999px;font-weight:500}
+  .note{display:flex;gap:.8rem;align-items:flex-start;background:var(--sage-soft);border-radius:16px;padding:1rem 1.2rem;color:#4b5a45}
+  .note b{font-weight:600}
+
+  /* Modalidades */
+  .modes{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
+  .mode{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:2.2rem 2rem}
+  .mode h3{font-size:1.5rem;margin-bottom:.4rem}
+  .mode .dot{width:44px;height:44px;border-radius:50%;background:var(--sage-soft);display:grid;place-items:center;margin-bottom:1.1rem;color:#4b5a45}
+
+  /* Contacto */
+  .contact{background:var(--ink);color:#f5ebdf}
+  .contact .eyebrow{color:#e3b5a0}
+  .contact h2{color:#fff}
+  .contact .grid{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:start}
+  .info{list-style:none;margin-top:1.8rem;display:grid;gap:1.3rem}
+  .info li{display:grid;gap:.15rem}
+  .info .k{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:#cdb9a6}
+  .info a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3)}
+  .info a:hover{border-color:#fff}
+  .contact .photo{border-color:#8a766a;background:repeating-linear-gradient(135deg,#46393a 0 14px,#4d3f3f 14px 28px);color:#d9c8b8}
+  .contact .actions{margin-top:2rem;display:flex;gap:.8rem;flex-wrap:wrap}
+  .contact .btn.ghost{color:#fff;border-color:#e3b5a0}
+  .contact .btn.ghost:hover{background:#e3b5a0;color:var(--ink)}
+
+  footer{background:#2b2320;color:#b9a898;text-align:center;font-size:.84rem;padding:1.6rem 1rem}
+  footer strong{color:#e8d9c8}
+
+  @media (max-width:900px){
+    .hero .wrap,.two,.contact .grid{grid-template-columns:1fr;gap:2.2rem}
+    .cards{grid-template-columns:1fr 1fr}
+    .modes{grid-template-columns:1fr}
+    .nav ul{display:none}
+    .hero{padding-top:3rem}
+    .hero .photo.portrait{max-width:340px;margin-inline:auto;width:100%}
+  }
+  @media (max-width:520px){
+    body{font-size:16px}
+    .cards{grid-template-columns:1fr}
+    section{padding:3.2rem 0}
+    .btn{width:100%;text-align:center}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<div class="demo-bar"><strong>Sitio de ejemplo · hecho por M4PL3</strong></div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#inicio">MLC <span>|</span> Psicóloga en Puebla</a>
+    <ul>
+      <li><a href="#enfoques">Enfoques</a></li>
+      <li><a href="#acompanamiento">Acompañamiento</a></li>
+      <li><a href="#modalidades">Modalidades</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Puebla, México</span>
+        <h1>MLC | Psicóloga en Puebla</h1>
+        <p class="who">Mtra. María del Carmen Lara Cacho</p>
+        <p class="lead">Un espacio seguro para explorar emociones, fortalecer la resiliencia y vivir con plenitud.</p>
+        <a class="btn" href="https://www.doctoralia.com.mx/z/uULp38" target="_blank" rel="noopener">Agenda tu cita</a>
+        <p class="meta">Atención presencial y por videoconsulta.</p>
+      </div>
+      <div class="photo portrait">
+        <img src="img/stock-calma.jpg" alt="Mujer mirando por una ventana con una taza (foto de stock)" style="object-position:38% 50%">
+        <span class="stock-tag">Foto de stock · reemplazar por retrato real</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENFOQUES -->
+  <section id="enfoques">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Enfoques</span>
+        <h2>Formas de acompañar tu proceso</h2>
+      </div>
+      <div class="cards">
+        <article class="card"><span class="num">01</span><h3>Psicoterapia familiar sistémica</h3></article>
+        <article class="card"><span class="num">02</span><h3>Psicoterapia individual</h3></article>
+        <article class="card"><span class="num">03</span><h3>Atención a la mujer</h3></article>
+        <article class="card"><span class="num">04</span><h3>Psicoterapia corporal</h3></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACOMPAÑAMIENTO -->
+  <section class="soft" id="acompanamiento">
+    <div class="wrap two">
+      <div>
+        <span class="eyebrow">Acompañamiento</span>
+        <h2 style="font-size:clamp(1.8rem,3.5vw,2.5rem);margin-top:.5rem">Lo que puedes trabajar aquí</h2>
+        <div class="chips">
+          <span class="chip">Ansiedad</span>
+          <span class="chip">Angustia</span>
+          <span class="chip">Codependencia</span>
+          <span class="chip">Depresión</span>
+          <span class="chip">y otros temas</span>
+        </div>
+        <div class="note"><span aria-hidden="true">✦</span><span><b>Atiende adultos y niños.</b></span></div>
+      </div>
+      <div class="photo wide">
+        <img src="img/stock-consultorio.jpg" alt="Sala con sillones y sofá (foto de stock)">
+        <span class="stock-tag">Foto de stock · reemplazar por foto del consultorio</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODALIDADES -->
+  <section id="modalidades">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Modalidades</span>
+        <h2>Elige cómo prefieres tu sesión</h2>
+      </div>
+      <div class="modes">
+        <article class="mode">
+          <div class="dot" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg>
+          </div>
+          <h3>Presencial</h3>
+          <p style="color:var(--ink-soft)">En el consultorio, en Puebla centro.</p>
+        </article>
+        <article class="mode">
+          <div class="dot" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg>
+          </div>
+          <h3>Videoconsulta</h3>
+          <p style="color:var(--ink-soft)">Desde donde estés, en línea.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="contact" id="contacto">
+    <div class="wrap grid">
+      <div>
+        <span class="eyebrow">Contacto / Visita</span>
+        <h2 style="font-size:clamp(1.8rem,3.5vw,2.5rem);margin-top:.5rem">Te esperamos en Puebla</h2>
+        <ul class="info">
+          <li><span class="k">Consultorio</span><span>Avenida 5 Oriente 208, interior 301<br>Puebla 72000</span></li>
+          <li><span class="k">Teléfono</span><a href="tel:+522201717327">220 171 7327</a></li>
+          <li><span class="k">Instagram</span><a href="https://www.instagram.com/psicmarycarmenlara/" target="_blank" rel="noopener">@psicmarycarmenlara</a></li>
+          <li><span class="k">Agenda / perfil</span><a href="https://www.doctoralia.com.mx/z/uULp38" target="_blank" rel="noopener">Doctoralia</a></li>
+        </ul>
+        <div class="actions">
+          <a class="btn" href="https://www.doctoralia.com.mx/z/uULp38" target="_blank" rel="noopener">Agenda tu cita</a>
+          <a class="btn ghost" href="tel:+522201717327">Llamar</a>
+        </div>
+      </div>
+      <div class="photo square">
+        <img src="img/stock-sala.jpg" alt="Sala con sillas y plantas (foto de stock)">
+        <span class="stock-tag">Foto de stock · reemplazar por foto de la entrada</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><strong>Sitio de ejemplo · hecho por M4PL3</strong> — portada de muestra, no es el sitio final.</p>
+<p style="margin-top:.5rem;font-size:.76rem;opacity:.8">Fotos de stock (Unsplash, licencia libre) solo para ilustrar el demo: Vitaly Gariev, Hunter Curtis y Amelia Lowell. No muestran a la Mtra. Lara Cacho ni su consultorio.</p>
+</footer>
+
+</body>
+</html>
